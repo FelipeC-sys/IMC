@@ -17,7 +17,6 @@ public class VentanaAcercaDe extends JFrame {
         JLabel lblDesc = new JLabel(
                 "<html>Aplicación que permite calcular el IMC<br>usando arquitectura MVC y POO.</html>");
 
-        // POSICIONES
         lblTitulo.setBounds(70, 10, 250, 25);
 
         lblNombre.setBounds(30, 50, 300, 25);
@@ -25,7 +24,6 @@ public class VentanaAcercaDe extends JFrame {
         lblFecha.setBounds(30, 110, 300, 25);
         lblDesc.setBounds(30, 140, 300, 50);
 
-        // AGREGAR
         add(lblTitulo);
         add(lblNombre);
         add(lblPrograma);

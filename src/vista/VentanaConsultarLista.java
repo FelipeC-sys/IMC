@@ -12,7 +12,7 @@ public class VentanaConsultarLista extends JFrame {
 
     public VentanaConsultarLista() {
         setTitle("Lista de Registros");
-        setSize(400,350);
+        setSize(400, 400);
         setLayout(null);
 
         JLabel lblTitulo = new JLabel("Lista de Personas Registradas");
@@ -22,15 +22,18 @@ public class VentanaConsultarLista extends JFrame {
 
         JButton btnMostrar = new JButton("Mostrar Lista");
 
-        // POSICIONES
-        lblTitulo.setBounds(90,10,250,25);
-        scroll.setBounds(30,40,320,200);
-        btnMostrar.setBounds(120,260,150,30);
+        JButton btnCerrar = new JButton("Cerrar");
+        btnCerrar.addActionListener(e -> dispose());
 
-        // AGREGAR
+        lblTitulo.setBounds(90, 10, 250, 25);
+        scroll.setBounds(30, 40, 320, 200);
+        btnMostrar.setBounds(120, 250, 150, 30);
+        btnCerrar.setBounds(120, 290, 150, 30);
+
         add(lblTitulo);
         add(scroll);
         add(btnMostrar);
+        add(btnCerrar);
 
         btnMostrar.addActionListener(e -> mostrar());
     }

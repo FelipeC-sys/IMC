@@ -12,44 +12,58 @@ public class VentanaRegistro extends JFrame {
 
     public VentanaRegistro() {
         setTitle("Registro");
-        setSize(350,300);
-        setLocationRelativeTo(null); // centrar ventana
+        setSize(400, 300);
+        setLocationRelativeTo(null);
+        setResizable(false);
 
-        Font fuente = new Font("Segoe UI", Font.PLAIN, 14);
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
-        JPanel panel = new JPanel(new GridLayout(5,2,10,10));
-        panel.setBorder(BorderFactory.createEmptyBorder(20,20,20,20));
+        JPanel panelCampos = new JPanel(new GridLayout(4, 2, 10, 10));
 
         txtNombre = new JTextField();
         txtEdad = new JTextField();
         txtPeso = new JTextField();
         txtEstatura = new JTextField();
 
-        JButton btnGuardar = new JButton("Guardar");
+        panelCampos.add(new JLabel("Nombre:"));
+        panelCampos.add(txtNombre);
 
-        btnGuardar.setBackground(new Color(52,152,219));
+        panelCampos.add(new JLabel("Edad:"));
+        panelCampos.add(txtEdad);
+
+        panelCampos.add(new JLabel("Peso (kg):"));
+        panelCampos.add(txtPeso);
+
+        panelCampos.add(new JLabel("Estatura (m):"));
+        panelCampos.add(txtEstatura);
+
+        JPanel panelBotones = new JPanel(new GridLayout(1, 3, 10, 0));
+
+        JButton btnGuardar = new JButton("Guardar");
+        JButton btnLimpiar = new JButton("Limpiar");
+        JButton btnCerrar = new JButton("Cerrar");
+
+        btnGuardar.setBackground(new Color(52, 152, 219));
         btnGuardar.setForeground(Color.WHITE);
         btnGuardar.setFocusPainted(false);
 
-        // Labels
-        panel.add(new JLabel("Nombre:")).setFont(fuente);
-        panel.add(txtNombre);
+        btnLimpiar.setBackground(new Color(241, 196, 15));
+        btnCerrar.setBackground(new Color(231, 76, 60));
+        btnCerrar.setForeground(Color.WHITE);
 
-        panel.add(new JLabel("Edad:")).setFont(fuente);
-        panel.add(txtEdad);
+        panelBotones.add(btnGuardar);
+        panelBotones.add(btnLimpiar);
+        panelBotones.add(btnCerrar);
 
-        panel.add(new JLabel("Peso (kg):")).setFont(fuente);
-        panel.add(txtPeso);
-
-        panel.add(new JLabel("Estatura (m):")).setFont(fuente);
-        panel.add(txtEstatura);
-
-        panel.add(new JLabel());
-        panel.add(btnGuardar);
+        panel.add(panelCampos, BorderLayout.CENTER);
+        panel.add(panelBotones, BorderLayout.SOUTH);
 
         add(panel);
 
         btnGuardar.addActionListener(e -> guardar());
+        btnLimpiar.addActionListener(e -> limpiar());
+        btnCerrar.addActionListener(e -> dispose());
     }
 
     private void guardar() {
@@ -68,6 +82,13 @@ public class VentanaRegistro extends JFrame {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error en datos");
         }
+    }
+
+    private void limpiar() {
+        txtNombre.setText("");
+        txtEdad.setText("");
+        txtPeso.setText("");
+        txtEstatura.setText("");
     }
 
     public void setCoordinador(Coordinador c) {

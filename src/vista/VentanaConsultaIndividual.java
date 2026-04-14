@@ -13,7 +13,7 @@ public class VentanaConsultaIndividual extends JFrame {
 
     public VentanaConsultaIndividual() {
         setTitle("Consulta Individual");
-        setSize(350,300);
+        setSize(350, 300);
         setLayout(null);
 
         JLabel lblTitulo = new JLabel("Índice de registro:");
@@ -26,17 +26,15 @@ public class VentanaConsultaIndividual extends JFrame {
         lblIMC = new JLabel("IMC: ");
         lblClasificacion = new JLabel("Clasificación: ");
 
-        // POSICIONES
-        lblTitulo.setBounds(30,20,150,25);
-        txtIndex.setBounds(180,20,100,25);
-        btnConsultar.setBounds(100,60,120,30);
+        lblTitulo.setBounds(30, 20, 150, 25);
+        txtIndex.setBounds(180, 20, 100, 25);
+        btnConsultar.setBounds(100, 60, 120, 30);
 
-        lblNombre.setBounds(30,110,300,25);
-        lblEdad.setBounds(30,140,300,25);
-        lblIMC.setBounds(30,170,300,25);
-        lblClasificacion.setBounds(30,200,300,25);
+        lblNombre.setBounds(30, 110, 300, 25);
+        lblEdad.setBounds(30, 140, 300, 25);
+        lblIMC.setBounds(30, 170, 300, 25);
+        lblClasificacion.setBounds(30, 200, 300, 25);
 
-        // AGREGAR
         add(lblTitulo);
         add(txtIndex);
         add(btnConsultar);
