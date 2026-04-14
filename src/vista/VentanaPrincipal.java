@@ -1,14 +1,12 @@
 package vista;
 
+import controlador.Coordinador;
 import javax.swing.*;
 import java.awt.event.*;
 
 public class VentanaPrincipal extends JFrame implements ActionListener {
 
-    private VentanaRegistro ventanaRegistro;
-    private VentanaConsultaIndividual ventanaConsultaIndividual;
-    private VentanaConsultarLista ventanaConsultarLista;
-    private VentanaAcercaDe ventanaAcercaDe;
+    private Coordinador coordinador;
 
     JButton btnRegistro, btnLista, btnIndividual, btnAcerca;
 
@@ -43,28 +41,24 @@ public class VentanaPrincipal extends JFrame implements ActionListener {
         btnAcerca.addActionListener(this);
     }
 
-    public void setVentanas(VentanaRegistro ventanaRegistro, VentanaConsultaIndividual ventanaConsultaIndividual,
-            VentanaConsultarLista ventanaConsultarLista, VentanaAcercaDe ventanaAcercaDe) {
-        this.ventanaRegistro = ventanaRegistro;
-        this.ventanaConsultaIndividual = ventanaConsultaIndividual;
-        this.ventanaConsultarLista = ventanaConsultarLista;
-        this.ventanaAcercaDe = ventanaAcercaDe;
+    public void setCoordinador(Coordinador c) {
+        this.coordinador = c;
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == btnRegistro) {
-            ventanaRegistro.setVisible(true);
+            coordinador.mostrarRegistro();
 
         } else if (e.getSource() == btnLista) {
-            ventanaConsultarLista.setVisible(true);
+            coordinador.mostrarLista();
 
         } else if (e.getSource() == btnIndividual) {
-            ventanaConsultaIndividual.setVisible(true);
+            coordinador.mostrarConsultaIndividual();
 
         } else if (e.getSource() == btnAcerca) {
-            ventanaAcercaDe.setVisible(true);
+            coordinador.mostrarAcercaDe();
         }
     }
 }

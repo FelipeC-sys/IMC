@@ -6,21 +6,24 @@ public class Relaciones {
 
     public void iniciar() {
 
-        Coordinador Coordinador = new Coordinador();
+        Coordinador c = new Coordinador();
 
-        VentanaPrincipal ventanaPrinciapPrincipal = new VentanaPrincipal();
-        VentanaRegistro ventanaRegistro = new VentanaRegistro();
-        VentanaConsultaIndividual VentanaConsultaIndividual = new VentanaConsultaIndividual();
-        VentanaConsultarLista VentanaConsultarLista = new VentanaConsultarLista();
-        VentanaAcercaDe VentanaAcercaDe = new VentanaAcercaDe();
+        VentanaPrincipal vp = new VentanaPrincipal();
+        VentanaRegistro vr = new VentanaRegistro();
+        VentanaConsultaIndividual vci = new VentanaConsultaIndividual();
+        VentanaConsultarLista vcl = new VentanaConsultarLista();
+        VentanaAcercaDe vac = new VentanaAcercaDe();
 
-        ventanaRegistro.setCoordinador(Coordinador);
-        VentanaConsultaIndividual.setCoordinador(Coordinador);
-        VentanaConsultarLista.setCoordinador(Coordinador);
+        vp.setCoordinador(c);
+        vr.setCoordinador(c);
+        vci.setCoordinador(c);
+        vcl.setCoordinador(c);
 
-        ventanaPrinciapPrincipal.setVentanas(ventanaRegistro, VentanaConsultaIndividual, VentanaConsultarLista,
-                VentanaAcercaDe);
+        c.setVentanaRegistro(vr);
+        c.setVentanaConsultaIndividual(vci);
+        c.setVentanaConsultarLista(vcl);
+        c.setVentanaAcercaDe(vac);
 
-        ventanaPrinciapPrincipal.setVisible(true);
+        vp.setVisible(true);
     }
 }
